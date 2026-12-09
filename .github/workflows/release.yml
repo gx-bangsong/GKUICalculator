@@ -99,7 +99,9 @@ jobs:
             -f tag_name="$RELEASE_TAG" -f target_commitish="$BUILD_SHA" \
             -f previous_tag_name="$PREVIOUS_TAG" --jq .body > "$RUNNER_TEMP/pr-appendix.md"
           python3 scripts/render-release-notes.py --sha "$BUILD_SHA" \
-            --build-info dist/build-info.json --appendix "$RUNNER_TEMP/pr-appendix.md" \
+            --build-info dist/build-info.json \
+            --build-info-standalone dist/build-info-standalone.json \
+            --appendix "$RUNNER_TEMP/pr-appendix.md" \
             --output "$RUNNER_TEMP/release-notes.md"
 
       # Publish automatically using the reviewed notes from this exact source commit.

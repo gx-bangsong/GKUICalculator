@@ -278,11 +278,12 @@ public class Calculator extends AppCompatActivity
     private static final int UPPERCASE_MAX_LINES = 4;
     /** Fallback tool result size (sp) if no tool has asked for one. */
     private static final float DEFAULT_TOOL_RESULT_SP = 14f;
-    /** 123 / fx / ⇄ segmented control hosted by the tool bar. */
+    /** 123 / fx / units / currency segmented control hosted by the tool bar. */
     private com.android.calculator2.tools.ui.ToolBarView mModeBar;
-    private TextView mSegmentBasicView;
-    private TextView mSegmentScientificView;
-    private TextView mSegmentConvertView;
+    private View mSegmentBasicView;
+    private View mSegmentScientificView;
+    private View mSegmentUnitView;
+    private View mSegmentCurrencyView;
     private boolean mScientificVisible;
     private float mResultTextSizeOriginalPx;
     // Original paddings of the formula/result views (saved in onCreate, restored on leaving tool mode).
@@ -2112,9 +2113,9 @@ public class Calculator extends AppCompatActivity
     }
 
     /**
-     * Refreshes the segmented control. All three segments stay visible in every mode (a mode
+     * Refreshes the segmented control. All four core segments stay visible in every mode (a mode
      * switcher that hides its own entries strands the user); only their enabled state changes,
-     * and tools that own the display leave no segment selected.
+     * and tools that own the display leave no core segment selected.
      */
     private void updateScientificToggleVisibility() {
         if (mModeBar == null) {
@@ -2123,7 +2124,8 @@ public class Calculator extends AppCompatActivity
         final ToolMode active = mToolManager == null ? null : mToolManager.getActive();
         final String activeId = active == null ? null : active.getId();
         final boolean isCalculator = activeId == null || ToolId.CALCULATOR.equals(activeId);
-        final boolean isConverter = ToolId.UNIT.equals(activeId) || ToolId.CURRENCY.equals(activeId);
+        final boolean isUnit = ToolId.UNIT.equals(activeId);
+        final boolean isCurrency = ToolId.CURRENCY.equals(activeId);
         if (mSegmentBasicView != null) {
             mSegmentBasicView.setEnabled(true);
         }
@@ -2132,11 +2134,14 @@ public class Calculator extends AppCompatActivity
             // The existing click handler safely leaves a tool before opening science mode.
             mSegmentScientificView.setEnabled(true);
         }
-        if (mSegmentConvertView != null) {
-            mSegmentConvertView.setEnabled(true);
+        if (mSegmentUnitView != null) {
+            mSegmentUnitView.setEnabled(true);
+        }
+        if (mSegmentCurrencyView != null) {
+            mSegmentCurrencyView.setEnabled(true);
         }
         mModeBar.setModeSelection(isCalculator && !mScientificVisible,
-                isCalculator && mScientificVisible, isConverter);
+                isCalculator && mScientificVisible, isUnit, isCurrency);
         boolean remaining=isCalculator||ToolId.RELATIONSHIP.equals(activeId);
         if(remaining&&mRemainingKeypadLayout==null)mRemainingKeypadLayout=new RemainingKeypadLayout(this);
         if(mRemainingKeypadLayout!=null)mRemainingKeypadLayout.setEnabled(remaining,isCalculator&&mScientificVisible);
@@ -2288,43 +2293,47 @@ public class Calculator extends AppCompatActivity
         mModeBar = findViewById(R.id.tool_bar);
         mSegmentBasicView = findViewById(R.id.mode_segment_basic);
         mSegmentScientificView = findViewById(R.id.mode_segment_scientific);
-        mSegmentConvertView = findViewById(R.id.mode_segment_convert);
+        mSegmentUnitView = findViewById(R.id.mode_segment_unit);
+        mSegmentCurrencyView = findViewById(R.id.mode_segment_currency);
         // Keep the first-run calculator focused on the standard keypad. The scientific pad is
         // still one tap away and the user's previous visibility choice remains persisted.
         mScientificVisible = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
                 .getBoolean(PREF_SCIENTIFIC, false);
         applyAdvancedPadVisibility(mScientificVisible);
-        updateScientificToggleLabel();
         updateScientificToggleVisibility();
     }
 
     /**
-     * {@code android:onClick} handler for the 123 / fx / ⇄ segments:
-     * 123 leaves any tool and shows the standard keypad, fx toggles the scientific pad, and
-     * ⇄ toggles between the unit and currency converters.
+     * {@code android:onClick} handler for the four core segments:
+     * 123 returns to the calculator (restoring the persisted fx state) and, when already there,
+     * selects the standard keypad; fx toggles the scientific pad; the units / currency segments
+     * open their converter directly.
      */
     public void onModeSegmentClick(View v) {
         final int id = v.getId();
         if (id == R.id.mode_segment_basic) {
-            if (mToolManager != null && mToolManager.isActive()) {
+            final boolean leavingTool = mToolManager != null && mToolManager.isActive();
+            if (leavingTool) {
+                // Returning from a tool restores the persisted fx preference: activating the
+                // calculator already re-applies it through setExpandedDisplay(false).
                 mToolManager.activate(ToolId.CALCULATOR);
+            } else {
+                // Already in the calculator: 123 is the standard keypad, so fx goes off.
+                setScientificPadVisible(false, /* persist */ true);
             }
-            setScientificPadVisible(false, /* persist */ true);
         } else if (id == R.id.mode_segment_scientific) {
             final boolean leavingTool = mToolManager != null && mToolManager.isActive();
             if (leavingTool) {
                 mToolManager.activate(ToolId.CALCULATOR);
             }
             setScientificPadVisible(leavingTool || !mScientificVisible, /* persist */ true);
-        } else if (id == R.id.mode_segment_convert) {
+        } else if (id == R.id.mode_segment_unit) {
             if (mToolManager != null) {
-                final ToolMode active = mToolManager.getActive();
-                final String activeId = active == null ? null : active.getId();
-                // ⇄ toggles between the two converters; otherwise start with units.
-                final String target = ToolId.UNIT.equals(activeId)
-                        ? ToolId.CURRENCY
-                        : ToolId.UNIT;
-                mToolManager.activate(target);
+                mToolManager.activate(ToolId.UNIT);
+            }
+        } else if (id == R.id.mode_segment_currency) {
+            if (mToolManager != null) {
+                mToolManager.activate(ToolId.CURRENCY);
             }
         }
     }
@@ -2352,14 +2361,14 @@ public class Calculator extends AppCompatActivity
         if (!forceExpanded) {
             applyAdvancedPadVisibility(visible);
         }
-        updateScientificToggleLabel();
         updateScientificToggleVisibility();
         refreshFractionResult();
     }
 
     /**
      * Shows or hides the scientific pad. The pad block (@id/pad_stack) keeps its height, so the
-     * 123 / fx / ⇄ strip and the display above it do not move: hiding the pad simply hands its
+     * 123 / fx / units / currency strip and the display above it do not move: hiding the pad
+     * simply hands its
      * rows to the digit pad, which is what Google Calculator v10 does (5 tall rows on the standard
      * keypad, 3 flat scientific rows plus 5 shorter digit rows when fx is on).
      */
@@ -2392,15 +2401,6 @@ public class Calculator extends AppCompatActivity
             mMainCalculator.requestLayout();
             mMainCalculator.post(() -> mMainCalculator.requestLayout());
         }
-    }
-
-    private void updateScientificToggleLabel() {
-        if (mSegmentScientificView == null) {
-            return;
-        }
-        // Toggling label: pressing fx again returns to the standard keypad.
-        mSegmentScientificView.setContentDescription(getString(mScientificVisible
-                ? R.string.desc_mode_basic : R.string.desc_mode_scientific));
     }
 
     /**

@@ -3,10 +3,11 @@
     Mode strip immediately above the keypad, modelled on Google Calculator v10 and extended
     to every tool this app ships.
 
-    The strip is exactly ONE pill and nothing else: 123 / fx / ⇄ followed by one icon-only
-    segment per tool. The pill spans the full width of the strip and its segments share that
-    width equally, so every mode is visible inside the pill at once, with both rounded ends on
-    screen. There is no trailing button: every tool is already a segment.
+    The strip is exactly ONE pill and nothing else: four icon segments (123 / fx / units /
+    currency) followed by one icon-only segment per tool. The pill spans the full width of the
+    strip and its segments share that width equally, so every mode is visible inside the pill at
+    once, with both rounded ends on screen. There is no trailing button: every tool is already a
+    segment.
 -->
 <com.android.calculator2.tools.ui.ToolBarView
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -45,26 +46,33 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
+            <ImageView
                 android:id="@+id/mode_segment_basic"
-                style="@style/ModeSegment"
+                style="@style/ModeSegment.Icon"
                 android:contentDescription="@string/desc_mode_basic"
                 android:onClick="onModeSegmentClick"
-                android:text="@string/mode_segment_basic" />
+                android:src="@drawable/ic_mode_basic" />
 
-            <TextView
+            <ImageView
                 android:id="@+id/mode_segment_scientific"
-                style="@style/ModeSegment"
+                style="@style/ModeSegment.Icon"
                 android:contentDescription="@string/desc_mode_scientific"
                 android:onClick="onModeSegmentClick"
-                android:text="@string/mode_segment_scientific" />
+                android:src="@drawable/ic_mode_scientific" />
 
-            <TextView
-                android:id="@+id/mode_segment_convert"
-                style="@style/ModeSegment"
-                android:contentDescription="@string/desc_mode_convert"
+            <ImageView
+                android:id="@+id/mode_segment_unit"
+                style="@style/ModeSegment.Icon"
+                android:contentDescription="@string/desc_mode_unit"
                 android:onClick="onModeSegmentClick"
-                android:text="@string/mode_segment_convert" />
+                android:src="@drawable/ic_unit_swap" />
+
+            <ImageView
+                android:id="@+id/mode_segment_currency"
+                style="@style/ModeSegment.Icon"
+                android:contentDescription="@string/desc_mode_currency"
+                android:onClick="onModeSegmentClick"
+                android:src="@drawable/ic_mode_currency" />
             <!--
                 The tool segments are appended here at runtime by ToolBarView.render(), inside
                 the same LinearLayout, so they are part of this pill and share its background,

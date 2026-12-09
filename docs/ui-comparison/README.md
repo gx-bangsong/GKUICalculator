@@ -34,8 +34,8 @@ pickers, precision, currency coverage):
 
 | | Google v10 | GKUICalculator |
 |---|---|---|
-| Mode control | **Segmented pill** `123 │ ƒx │ ⇄`: a 135 × 44 dp track, dark selected segment, *below* the display and above the keypad. Only the calculator's own surfaces live here — Google's other tools are in the overflow. | **Same segmented control, extended to every tool**: 44 dp track with a dark selected segment for `123 / fx / ⇄`, followed in the **same pill** by **icon-only segments** — programmer, BMI, income tax, mortgage, date, relatives. The pill spans the strip and holds every tool; there is no tool menu. |
-| Scientific pad | **3 flat pills** (95 × 47.6 dp, r ≈ 24 dp, 15–17 dp labels) inside one fixed 409 dp key block, so the display never moves | **3 flat pills** (10 dp radius, 0.165 label scale) inside the fixed `pad_stack` block; pressing `fx` re-divides the rows and **does not move the display** |
+| Mode control | **Segmented pill** `123 │ ƒx │ ⇄`: a 135 × 44 dp track, dark selected segment, *below* the display and above the keypad. Only the calculator's own surfaces live here — Google's other tools are in the overflow. | **Same segmented control, extended to every tool**: 44 dp track with a dark selected segment for `123 / fx / Units / Currency`, followed in the **same pill** by **icon-only segments** — programmer, BMI, income tax, mortgage, date, relatives. The pill spans the strip and holds every tool; there is no tool menu. |
+| Scientific pad | **3 flat pills** (95 × 47.6 dp, r ≈ 24 dp, 15–17 dp labels) inside one fixed 409 dp key block, so the display never moves | **3 flat pills** (10 dp radius, 0.20 label scale) inside the fixed `pad_stack` block; pressing `fx` re-divides the rows and **does not move the display** |
 | Unit categories | Inline chips **below** the two rows, right above the keypad (`Currency Length Weight …`) **plus** a full-screen `Choose a category` picker with search | Inline chips **above** the from-row at the top of the control slot; the `Choose a category` screen does not exist, the *unit* picker is an anchored `PopupMenu` |
 | Currency | **130+ currencies**, flag + name + ISO code, `Loading exchange rates…`, EUR/USD pill labels | **12 curated currencies**, `symbol ISO · name` text rows, `Loading rates…`, `Offline rates` fallback |
 | Unit names | Descriptive: `Celsius (°C)`, `Kilometer per hour (km/h)`, `Horsepower (HP)` | Compact: `°C`, `km/h`, `hp` |
@@ -57,16 +57,16 @@ Measured values (Google side from the frame; our side from `ratios.xml` / `dimen
 | Keys | **76.4 × 78.8 dp** stadium (r ≈ h/2) | 88 × 75.8 dp, radius 32 dp | we are 12 dp wider, 3 dp shorter |
 | Gaps between keys | 4.5 dp horizontal, 4.3 dp vertical | 8 dp horizontal, 4 dp vertical (`button_vertical_margin`) | horizontal double |
 | Outer padding | 3.5 dp each side | 12 dp (8 dp pad + 4 dp margin) | 8.5 dp |
-| Key label | **24.7 dp ink** on a digit key, **15.3 dp** on a scientific key | 0.21 × width clamped to 0.42 × height ⇒ **20.2 sp** digits, 0.165 × width ⇒ **15.9 sp** scientific | digits ~4 dp small |
-| Mode strip | **135.1 × 44.4 dp**, r = 22 dp, ink ≈ 21 dp, 11.8 dp from the left edge | `mode_segments`, height **44 dp**, r 22 dp, 15 sp ink, 4 dp padding | matches |
+| Key label | **24.7 dp ink** on a digit key, **15.3 dp** on a scientific key | 0.24 × width clamped to 0.42 × height ⇒ **≈21 sp** digits, 0.20 × width ⇒ **≈18 sp** scientific | digits ~4 dp small |
+| Mode strip | **135.1 × 44.4 dp**, r = 22 dp, ink ≈ 21 dp, 11.8 dp from the left edge | `mode_segments`, height **44 dp**, r 22 dp, 24 dp icons, 4 dp padding | matches |
 | Display top | key block starts at 46 % of the window | 0.45 display + 0.08 strip ⇒ block starts at 53 % | we keep 7 % less display |
 | Display on `ƒx` | **does not move at all** | **does not move** — the pad is GONE and the digit pad inherits its 3 rows (weight 3:5 → 8) | fixed |
 | Scientific band | 0.00 H — rows live inside the key block | 0.00 H — `advanced_pad` lives inside `pad_stack` | fixed |
 
 **What this feels like:** the keypad block now occupies the same share of the screen as Google's
 (a 409 dp block ending 34 dp above the gesture bar), the rows inside it are re-divided instead of
-adding a band, and the `123 / fx / ⇄` strip is a 44 dp stadium group that never moves. What is
-still visibly different is the key *shape* — our keys are 88 × 75.8 dp with a 32 dp radius (a
+adding a band, and the `123 / fx / Units / Currency` strip is a 44 dp stadium group that never
+moves. What is still visibly different is the key *shape* — our keys are 88 × 75.8 dp with a 32 dp radius (a
 squircle), Google's are 76.4 × 78.8 dp with a radius of half the height (a stadium) — and the
 horizontal gutter, which is 8 dp against Google's 4.5 dp. Both are cosmetic follow-ups: see §9.
 
@@ -80,18 +80,19 @@ horizontal gutter, which is 8 dp against Google's 4.5 dp. Both are cosmetic foll
 * Ours (implemented, `res/layout/tool_bar.xml` + `res/values/styles.xml`): one 44 dp pill — a
   `HorizontalScrollView` carrying `mode_segment_track_background` (radius 22 dp, matching the
   selected segment so `clipToOutline` never flattens its stadium) around a single `LinearLayout`.
-  The pill fills the strip and its nine segments are weighted equally (36 dp minimum), so all of
-  them are visible at once. The first three are `TextView`s selected with `setSelected()`:
-  `Calculator.onModeSegmentClick()` routes `123` → calculator, `ƒx` → toggle the scientific pad,
-  `⇄` → Units (and from Units → Currency). The six tool icons follow them inside the same pill, so
-  the control is one track and not two. `fx` is disabled only for tools that cannot use it, and
-  `ToolBarView.setModeSelection(basic, scientific, convert)` is the single place that paints the
-  selection.
+  The pill fills the strip and its ten segments are weighted equally (36 dp minimum), so all of
+  them are visible at once. The four core segments are `ImageView`s selected with `setSelected()`:
+  `123` (Material *123*), `ƒx` (Material *function*), Units (vertical *swap_vert*) and Currency
+  (Material *currency_exchange*). `Calculator.onModeSegmentClick()` routes `123` → calculator
+  (restoring the persisted `fx` state), `ƒx` → toggle the scientific pad, Units → the unit
+  converter and Currency → the currency converter. The six tool icons follow them inside the same
+  pill, so the control is one track and not two. `ToolBarView.setModeSelection(basic, scientific,
+  unit, currency)` is the single place that paints the selection.
 * Scientific keys: Google draws **flat stadium pills, 95.1 × 47.6 dp**, 4.2 dp gutter, radius ≈
   23.8 dp (half the height), labels **14.6–17.7 dp** — all four columns are as wide as a digit
   key, and the third and fourth rows of the block are still the digit rows. Ours now does the same:
   `PadButtonStyle.Scientific` gives the 18 scientific keys a **10 dp** radius, 2 dp gutters and a
-  0.165 label scale (~15.9 sp), the band is 3/8 of the fixed pad block, and the block keeps its
+  0.20 label scale (~18 sp), the band is 3/8 of the fixed pad block, and the block keeps its
   height, so enabling `ƒx` no longer moves the display.
 * Google's scientific rows are **contextual**: `Rad`/`Deg`, `Inv`, `sin/cos/tan` are toggles-stateful;
   GKUI matches the function set (Rad/Inv/sin/cos/tan/e/ln/log/π/√/^/!) — the set is right, the
@@ -105,9 +106,10 @@ gone. The mode strip is now one continuous control in which **every tool is a se
 
 | Segment | Opens | Icon |
 |---|---|---|
-| `123` | standard keypad / calculator | text |
-| `fx` | scientific pad | text |
-| `⇄` | Units, and Currency on a second press | text |
+| `123` | standard keypad / calculator | `ic_mode_basic` (Material *123*) |
+| `fx` | scientific pad | `ic_mode_scientific` (Material *function*) |
+| Units | unit converter | `ic_unit_swap` (Material *swap_vert*) |
+| Currency | currency converter | `ic_mode_currency` (Material *currency_exchange*) |
 | next icon | Programmer (base + bitwise) | `ic_tool_programmer` (Material *code*) |
 | next icon | BMI | `ic_tool_bmi` (Material *person*) |
 | next icon | Income tax | `ic_tool_tax` (Material *percent*) |
@@ -117,18 +119,18 @@ gone. The mode strip is now one continuous control in which **every tool is a se
 
 Design notes:
 
-* **Icon only**, per the v10 language: the `123 / ƒx / ⇄` segments are symbols, so the tools are
-  symbols too. Each carries its tool name as a content description for TalkBack.
-* **One pill, not two.** All eight segments sit in a single track: `123 / fx / ⇄` are declared in
-  `tool_bar.xml` and `ToolBarView.render()` *appends* the tool icons to that same LinearLayout, so
-  the pill's background and rounded outline wrap the whole control. Nothing sits next to the
-  pill: the former "more" button is gone, and `ToolManager.getToolbarItems()` returns every
-  registered tool in a fixed order instead of only the three most-used ones.
+* **Icon only**, per the v10 language: the four core segments are Material glyphs, so the tools
+  are symbols too. Each carries its name as a content description for TalkBack.
+* **One pill, not two.** All ten segments sit in a single track: the four core segments are
+  declared in `tool_bar.xml` and `ToolBarView.render()` *appends* the tool icons to that same
+  LinearLayout, so the pill's background and rounded outline wrap the whole control. Nothing sits
+  next to the pill: the former "more" button is gone, and `ToolManager.getToolbarItems()`
+  returns every registered tool in a fixed order instead of only the most-used ones.
 * Adding a tool now means adding one drawable and returning it from `getIconRes()` — `render()`
   picks it up automatically.
-* Icons are `24 dp` vectors tinted from `@color/mode_segment_text_states`, so the selected tool's
-  glyph turns cream exactly like the selected text segments.
-* **Width budget.** Nine equal segments need 9 × 36 dp = 324 dp at minimum, which fits a 360 dp
+* Icons are `24 dp` vectors tinted from `@color/mode_segment_text_states`, so the selected
+  segment's glyph turns cream exactly like the selected text segments.
+* **Width budget.** Ten equal segments need 10 × 36 dp = 360 dp at minimum, which fits a 411 dp
   phone; wider screens give each segment more room. Horizontal scrolling remains only as a
   fallback for narrower windows (split-screen), where `ToolBarView` scrolls the selected
   segment into view.
@@ -228,12 +230,11 @@ CAD, INR). Also:
 
 ## 8. Caveats
 
-* No JDK/Android SDK is available in this environment, so these are **renders of the `res/`
-  contract** (colours, dp values, ratios, strings), not screenshots of the running APK. Where the
-  code computes geometry at runtime the report says so (e.g. the `HapticButton` 0.4 × height text
-  size). The repository's CI job `Android UI on emulator` publishes real
-  `calculator-default.png` / `calculator-units.png`; once a run is reachable, drop them into
-  `ours/` and the sheets can be rebuilt 1:1.
+* No JDK/Android SDK is available in this environment, so the `ours/` sheets are **renders of the
+  `res/` contract** (colours, dp values, ratios, strings), not screenshots of the running APK.
+  Where the code computes geometry at runtime the report says so (e.g. the `HapticButton` 0.4 ×
+  height text size). Real frames from the repository's CI job `Android UI on emulator` live in
+  [`emulator/`](emulator/) — see [Emulator captures](#emulator-captures).
 * Google measurements assume 400 dp width (1152 px / 2.88). If the device used a different density
   the px→dp conversion scales, but all *ratios* (key gaps vs key width, pad start percentage) are
   unaffected.
@@ -246,9 +247,9 @@ CAD, INR). Also:
 
 ### Implemented
 
-1. ~~**Replace the chip row with a segmented control**~~ — done. `123 / fx / ⇄` is a 44 dp
-   stadium track with a dark selected segment; the calculator is never a chip. The old text-chip
-   row was then deleted entirely — see item 3.
+1. ~~**Replace the chip row with a segmented control**~~ — done. `123 / fx / Units / Currency`
+   is a 44 dp stadium track with a dark selected segment; the calculator is never a chip. The old
+   text-chip row was then deleted entirely — see item 3.
 2. ~~**Stop the display from shrinking when the scientific pad opens**~~ — done. The pads are one
    fixed `@id/pad_stack` block (0.47 H portrait) weighted 3:5; hiding `advanced_pad` hands its
    three rows to `input_pad` (weight 8) instead of changing the block's height, so the strip and
@@ -258,10 +259,11 @@ CAD, INR). Also:
    The old text-chip row is deleted; programmer and the five life-calculation tools are now
    icon-only segments that scroll inside the strip, and each `ToolMode` supplies its own drawable.
 4. ~~**Key label size**~~ — done. `HapticButton.onSizeChanged()` sizes labels from the key
-   *width* (0.21 × w, clamped to 0.42 × h and 26 sp); `PadButtonStyle.Scientific` carries its own
-   0.165 scale so the flat pills get ~15.9 sp instead of the digits' 20.2 sp. The pad bands were
-   re-derived from the measured frame (display 0.45 H, strip 0.08 H, pads 0.47 H) and
-   `button_vertical_margin` gives the rows their missing 4 dp gutter.
+   *width* (0.24 × w, clamped to 0.42 × h and 26 sp); `PadButtonStyle.Scientific` carries its own
+   0.20 scale, and the compact converter / remaining keypads use fixed 20 sp / 16 sp labels so a
+   short split-screen window never grows oversized ink. The pad bands were re-derived from the
+   measured frame (display 0.45 H, strip 0.08 H, pads 0.47 H) and `button_vertical_margin` gives
+   the rows their missing 4 dp gutter.
 
 ### Still open, ordered by visual impact
 
@@ -285,13 +287,18 @@ CAD, INR). Also:
 ## Emulator captures
 
 `emulator/` holds unretouched frames from the `Android UI on emulator` job (Pixel 2 profile,
-API 34; the same PNGs ship in the job's `calculator-ui-screenshots` artifact):
+API 34). On API 34 the app resolves `res/values-v34/color.xml`, so these frames use the system
+Monet roles rather than the static cream palette the `ours/` renders are drawn with.
 
 | Capture | State |
 |---|---|
-| [`emulator/pixel2-api34-calculator.png`](emulator/pixel2-api34-calculator.png) | standard keypad; one mode pill holding every tool segment |
-| [`emulator/pixel2-api34-units.png`](emulator/pixel2-api34-units.png) | unit converter active; the ⇄ segment selected inside the same pill |
+| [`emulator/pixel2-api34-calculator.png`](emulator/pixel2-api34-calculator.png) | standard keypad; the four icon core segments inside one pill |
+| [`emulator/pixel2-api34-unit-upper-keypad-before.jpg`](emulator/pixel2-api34-unit-upper-keypad-before.jpg) | converter keypad in a 25 % upper split, legacy allocation (labels from the normal scales) |
+| [`emulator/pixel2-api34-unit-upper-keypad-after.jpg`](emulator/pixel2-api34-unit-upper-keypad-after.jpg) | same window with `ConverterKeypadLayout` enabled: compact fixed labels, same keys |
+| [`emulator/pixel2-api34-unit-lower-keypad-after.jpg`](emulator/pixel2-api34-unit-lower-keypad-after.jpg) | the same compact layout in a 25 % lower split |
 
-These exist so claims about the pill are checked against pixels: the track is a single stadium,
+The before/after pair comes from one APK and one window; only the keypad allocation differs, so
+the compact label floor and the key geometry can be compared directly. The frames exist so claims
+about the pill and about compact labels are checked against pixels: the track is a single stadium,
 every segment sits inside it, and nothing trails the last (relationship) segment — the old
 "more"/expand-menu button is gone from both the app and the pictures.

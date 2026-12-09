@@ -61,6 +61,13 @@ public class DateMode implements ToolMode {
         return R.drawable.ic_tool_date;
     }
 
+    @Override
+    public boolean wantsExpandedDisplay() {
+        // The two date rows and the interval result need the whole display; the scientific pad is
+        // hidden while this tool is active and restored when the user returns to the calculator.
+        return true;
+    }
+
     @Override public Bundle saveState() {
         Bundle state=new Bundle();
         if(mStart!=null) state.putString("start",mStart.toString());

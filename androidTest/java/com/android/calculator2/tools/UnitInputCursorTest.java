@@ -37,7 +37,7 @@ public class UnitInputCursorTest {
         context.getSharedPreferences("calc_tools", Context.MODE_PRIVATE).edit().clear()
                 .putBoolean("unit_secondary_output", true).commit();
         scenario = ActivityScenario.launch(Calculator.class);
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        onView(withId(R.id.mode_segment_unit)).perform(click());
         onView(withId(R.id.clr)).perform(click());
         digits("175");
     }
@@ -188,7 +188,7 @@ public class UnitInputCursorTest {
         onView(withContentDescription(R.string.tool_bmi)).perform(click());
         onView(withId(R.id.formula)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
         onView(withId(R.id.result)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        onView(withId(R.id.mode_segment_unit)).perform(click());
         onView(withId(R.id.formula)).check(matches(withEffectiveVisibility(Visibility.GONE)));
         onView(withId(R.id.result)).check(matches(withEffectiveVisibility(Visibility.GONE)));
         onView(withId(R.id.clr)).perform(click());

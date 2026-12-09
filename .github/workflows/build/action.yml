@@ -4,6 +4,10 @@ runs:
     using: composite
 
     steps:
+    - name: Check release scripts and distribution identity
+      shell: bash
+      run: python3 -m unittest discover -s tests -v
+
     - name: Setup JDK 17
       uses: actions/setup-java@v5
       with:

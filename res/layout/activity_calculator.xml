@@ -53,7 +53,7 @@
 
         <!--
             The scientific pad and the digit pad share ONE fixed-height block. Google Calculator
-            v10 keeps the key block's top edge (and therefore the 123 / fx / ⇄ strip and the
+            v10 keeps the key block's top edge (and therefore the 123 / fx / units / currency strip and the
             display above it) in exactly the same place when fx is pressed; only the rows inside
             the block are re-divided (5 tall rows <-> 8 shorter ones). Sizing the two pads with
             weights inside a single stack reproduces that: the block never moves, so the display

@@ -159,9 +159,10 @@ public class CalculatorToolUiTest {
     }
 
     /**
-     * Google Calculator keeps the display and the 123 / fx / ⇄ strip perfectly still when the
-     * scientific pad opens: the pad block has a fixed height and only its rows are re-divided.
-     * Ours used to grow a separate 0.17 H band and push the display up, so lock the geometry.
+     * Google Calculator keeps the display and the 123 / fx / units / currency strip perfectly
+     * still when the scientific pad opens: the pad block has a fixed height and only its rows are
+     * re-divided. Ours used to grow a separate 0.17 H band and push the display up, so lock the
+     * geometry.
      */
     @Test
     public void scientificPadDoesNotMoveDisplay() {
@@ -192,17 +193,43 @@ public class CalculatorToolUiTest {
         assertTrue("digit rows should get shorter, not move", after[3] < before[3]);
     }
 
-    /** The converter segment opens a converter without leaving the mode control. */
+    /**
+     * Opening a tool must not reset the persisted fx preference: with fx on, entering a converter
+     * hides the scientific pad, and returning to the calculator brings fx back.
+     */
     @Test
-    public void convertSegmentOpensConverter() {
+    public void returningFromToolRestoresScientificPreference() {
         resetTestPreferences();
-        onView(withId(R.id.mode_segment_convert)).perform(click());
-        onView(withId(R.id.mode_segment_convert)).check(matches(isSelected()));
+        onView(withId(R.id.mode_segment_scientific)).perform(click());
+        onView(withId(R.id.advanced_pad)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.mode_segment_unit)).perform(click());
+        onView(withId(R.id.advanced_pad))
+                .check(matches(org.hamcrest.Matchers.not(isDisplayed())));
+        onView(withId(R.id.unit_input_text)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.mode_segment_basic)).perform(click());
+        onView(withId(R.id.advanced_pad)).check(matches(isDisplayed()));
+        onView(withId(R.id.mode_segment_scientific)).check(matches(isSelected()));
+        onView(withId(R.id.mode_segment_basic)).check(matches(not(isSelected())));
+
+        // Leave the persisted preference clean for the other tests in this class.
+        resetTestPreferences();
+    }
+
+    /** Each converter segment opens its own converter without leaving the mode control. */
+    @Test
+    public void converterSegmentsOpenConverters() {
+        resetTestPreferences();
+        onView(withId(R.id.mode_segment_unit)).perform(click());
+        onView(withId(R.id.mode_segment_unit)).check(matches(isSelected()));
         onView(withId(R.id.unit_category_pills)).check(matches(isDisplayed()));
 
-        // ⇄ again flips to the other converter, and 123 returns to the calculator.
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        // The currency segment opens the other converter directly, and 123 returns to the
+        // calculator.
+        onView(withId(R.id.mode_segment_currency)).perform(click());
         onView(withId(R.id.currency_input_text)).check(matches(isDisplayed()));
+        onView(withId(R.id.mode_segment_currency)).check(matches(isSelected()));
         onView(withId(R.id.mode_segment_basic)).perform(click());
         onView(withId(R.id.mode_segment_basic)).check(matches(isSelected()));
         onView(withId(R.id.input_pad)).check(matches(isDisplayed()));
@@ -244,7 +271,7 @@ public class CalculatorToolUiTest {
             final View pill = activity.findViewById(R.id.mode_segments_scroll);
             final View row = activity.findViewById(R.id.mode_segments);
             assertEquals("segments must fill the pill exactly", pill.getWidth(), row.getWidth());
-            assertEquals(9, ((android.view.ViewGroup) row).getChildCount());
+            assertEquals(10, ((android.view.ViewGroup) row).getChildCount());
         });
     }
 
@@ -493,7 +520,7 @@ public class CalculatorToolUiTest {
     /** Unit conversion accepts +, −, ×, ÷ and equals from the calculator pad. */
     @Test
     public void unitConverterAcceptsArithmetic() {
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        onView(withId(R.id.mode_segment_unit)).perform(click());
         onView(withId(R.id.clr)).perform(click());
         onView(withId(R.id.digit_2)).perform(click());
         onView(withId(R.id.op_add)).perform(click());
@@ -508,9 +535,8 @@ public class CalculatorToolUiTest {
     /** Currency replaces the existing value column with 大写 and accepts arithmetic input. */
     @Test
     public void currencyConverterUsesValueColumnForUppercaseAndAcceptsArithmetic() {
-        // The convert segment opens units first; a second tap switches to currency.
-        onView(withId(R.id.mode_segment_convert)).perform(click());
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        // The currency segment opens the currency converter directly.
+        onView(withId(R.id.mode_segment_currency)).perform(click());
         onView(withId(R.id.clr)).perform(click());
         onView(withId(R.id.digit_8)).perform(click());
         onView(withId(R.id.op_div)).perform(click());
@@ -533,7 +559,7 @@ public class CalculatorToolUiTest {
     }
 
     private void openUnitConverter() {
-        onView(withId(R.id.mode_segment_convert)).perform(click());
+        onView(withId(R.id.mode_segment_unit)).perform(click());
     }
 
     private void saveScreenshot(String name) throws IOException {

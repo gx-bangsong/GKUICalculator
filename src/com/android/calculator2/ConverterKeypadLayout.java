@@ -19,6 +19,7 @@ final class ConverterKeypadLayout {
     private int lastWidth, lastHeight;
     private final int[][] keyPadding=new int[20][4];
     private final int[] keyLines=new int[20];
+    private final float labelPx;
     private final int[] order = {R.id.digit_7,R.id.digit_8,R.id.digit_9,R.id.del,R.id.clr,
         R.id.digit_4,R.id.digit_5,R.id.digit_6,R.id.op_mul,R.id.op_div,
         R.id.digit_1,R.id.digit_2,R.id.digit_3,R.id.op_add,R.id.op_sub,
@@ -26,6 +27,7 @@ final class ConverterKeypadLayout {
 
     ConverterKeypadLayout(Calculator a) {
         activity=a; motion=a.findViewById(R.id.main_calculator); keys=a.findViewById(R.id.input_pad);
+        labelPx=a.getResources().getDimension(R.dimen.remaining_numeric_label_size);
         left=keys.getPaddingLeft();top=keys.getPaddingTop();right=keys.getPaddingRight();bottom=keys.getPaddingBottom();
         for(int i=0;i<vertical.length;i++)vertical[i]=View.generateViewId();
         for(int i=0;i<horizontal.length;i++)horizontal[i]=View.generateViewId();
@@ -36,7 +38,7 @@ final class ConverterKeypadLayout {
             keyLines[i]=key.getMaxLines();
         }
         for(int id:order) keys.findViewById(id).addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
-            if(enabled && compact)((TextView)v).setTextSize(TypedValue.COMPLEX_UNIT_SP,22);
+            if(enabled && compact)((TextView)v).setTextSize(TypedValue.COMPLEX_UNIT_PX,labelPx);
         });
     }
 
@@ -77,8 +79,8 @@ final class ConverterKeypadLayout {
             && height*ratio.getFloat()<5*(keySize+rowMargins)+top+bottom;
         if(!target){restore();return;}
         if(compact && width==lastWidth && height==lastHeight) {
-            for(int id:order)if(((TextView)keys.findViewById(id)).getTextSize()!=22*activity.getResources().getDisplayMetrics().scaledDensity)
-                ((TextView)keys.findViewById(id)).setTextSize(TypedValue.COMPLEX_UNIT_SP,22);
+            for(int id:order)if(((TextView)keys.findViewById(id)).getTextSize()!=labelPx)
+                ((TextView)keys.findViewById(id)).setTextSize(TypedValue.COMPLEX_UNIT_PX,labelPx);
             return;
         }
         if(normal==null){normal=new ConstraintSet();normal.clone(motion.getConstraintSet(R.id.start_state));normalKeys=new ConstraintSet();normalKeys.clone(keys);}

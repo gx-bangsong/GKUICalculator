@@ -94,7 +94,7 @@ public class ExactFractionUiTest {
         scenario.recreate();await("1/3");
         scenario.onActivity(a -> assertTrue(menu(a).findItem(R.id.menu_show_fraction).isChecked()));
         key(R.id.mode_segment_scientific);await("1/3");screenshot("fraction-scientific");
-        key(R.id.mode_segment_convert);await("");
+        key(R.id.mode_segment_unit);await("");
         scenario.onActivity(a -> {
             assertTrue(a.getSharedPreferences("calc_tools",Context.MODE_PRIVATE).getBoolean("show_exact_fraction",false));
             assertFalse(menu(a).findItem(R.id.menu_show_fraction).isVisible());

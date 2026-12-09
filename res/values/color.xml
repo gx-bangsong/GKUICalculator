@@ -38,7 +38,7 @@
     <color name="calculator_unit_selector_text">#FF4A4338</color>
     <color name="calculator_display_divider">#FFE4DACB</color>
 
-    <!-- 123 / fx / ⇄ segmented control: the track uses calculator_chip_background and the
+    <!-- 123 / fx / units / currency segmented control: the track uses calculator_chip_background and the
          checked segment uses calculator_chip_selected_background. -->
     <color name="mode_segment_ripple">#33796849</color>
 

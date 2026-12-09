@@ -42,19 +42,20 @@
     <dimen name="button_iconsize">24dp</dimen>
 
     <!-- Label ink = key width x this scale, clamped to 0.42 x key height and to the max below.
-         Digit key (96 dp wide): 20.2 sp, versus Google 24.7 dp. Scientific key (same width,
-         48 dp tall): height clamp gives 20.2 sp as well, Google prints 15.3 dp, so the
-         scientific style carries its own smaller scale in PadButtonStyle.Scientific. -->
-    <item name="dimen_key_label_scale" format="float" type="dimen">0.21</item>
+         The scale is deliberately generous so the symbols stay legible at a glance; the height
+         clamp and the hard cap are what keep a label inside its key when the window is short
+         (split-screen / landscape). Compact keypad layouts opt out of the scale entirely and use
+         the smaller fixed sizes at the bottom of this file. -->
+    <item name="dimen_key_label_scale" format="float" type="dimen">0.24</item>
     <dimen name="key_label_max_textsize">26sp</dimen>
-    <item name="dimen_key_label_scale_scientific" format="float" type="dimen">0.165</item>
+    <item name="dimen_key_label_scale_scientific" format="float" type="dimen">0.20</item>
 
     <!-- Scientific pad: flat pills with a small gutter, as in Google Calculator v10. -->
     <dimen name="scientific_key_corner_radius">10dp</dimen>
     <dimen name="scientific_key_horizontal_margin">2dp</dimen>
     <dimen name="scientific_key_vertical_margin">2dp</dimen>
 
-    <!-- 123 / fx / ⇄ segmented control. -->
+    <!-- 123 / fx / units / currency segmented control. -->
     <dimen name="mode_segment_height">44dp</dimen>
     <dimen name="mode_segment_min_width">36dp</dimen>
     <dimen name="mode_segment_padding">8dp</dimen>
@@ -84,7 +85,8 @@
     <dimen name="tool_panel_item_padding">12dp</dimen>
     <dimen name="tool_panel_item_icon">28dp</dimen>
     <dimen name="tool_panel_item_text_margin_top">6dp</dimen>
-    <!-- Readable labels only for the shortage-triggered calculator/kinship scroll fallback. -->
-    <dimen name="remaining_numeric_label_size">22sp</dimen>
-    <dimen name="remaining_scientific_label_size">18sp</dimen>
+    <!-- Compact-layout labels: smaller than the normal scales so a short split-screen or
+         landscape window never grows oversized ink, but still readable. -->
+    <dimen name="remaining_numeric_label_size">20sp</dimen>
+    <dimen name="remaining_scientific_label_size">16sp</dimen>
 </resources>

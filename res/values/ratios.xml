@@ -7,7 +7,7 @@
     <!-- Portrait: display + tool_bar + pad_stack = 1.
 
          Derived from the measured v10.0 screenshot (1152 x 2560 px at 400 x 899 dp):
-             mode strip (123 / fx / ⇄)   44.4 dp, top edge at 400 dp
+             mode strip (123 / fx / units / currency)   44.4 dp, top edge at 400 dp
              key block                   409 dp, 456-865 dp, 34 dp above the gesture bar
              everything above the strip  ~400 dp (status bar, top action row, display)
          Normalised over the 899 dp window that is 0.45 / 0.08 / 0.47: the pads sit below

@@ -113,6 +113,7 @@
         <!-- Same width as a digit key, but half as tall: without this the height clamp in
              HapticButton would print the digits' 20 sp into a 48 dp pill. -->
         <item name="keyLabelScale">@dimen/dimen_key_label_scale_scientific</item>
+        <item name="keyLabelMaxTextSize">@dimen/key_label_max_textsize</item>
         <item name="cornerRadius">@dimen/scientific_key_corner_radius</item>
         <item name="android:layout_marginHorizontal">@dimen/scientific_key_horizontal_margin</item>
         <item name="android:layout_marginTop">@dimen/scientific_key_vertical_margin</item>
