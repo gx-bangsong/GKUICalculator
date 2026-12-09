@@ -23,9 +23,10 @@ import com.google.android.material.button.MaterialButton;
  * height alone made tall keys print digits that were ~1.7x larger than Google Calculator's,
  * because the height grows on taller screens while the width does not. Google's measured ink is
  * ~25 dp on a 78 dp-tall / 96 dp-wide digit key (0.26 of the width) and ~15 dp on a 48 dp-tall
- * scientific key of the same width (0.155). One width scale of 0.21 lands both close, and the
- * height clamp only ever kicks in on unusually short keys. A key that carries an icon keeps its
- * own text size.
+ * scientific key of the same width (0.155). The normal width scale is 0.24 and the scientific
+ * style carries its own 0.20 scale, so both land close to Google's ink; the height clamp and the
+ * 26 sp maximum keep a label inside its key on short windows. A key that carries an icon keeps
+ * its own text size.
  */
 public class HapticButton extends MaterialButton {
 

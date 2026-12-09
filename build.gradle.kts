@@ -41,12 +41,27 @@ val signingValues = listOf(keystoreFile, keystorePassword, keyAliasName, keyPass
 val hasCompleteReleaseSigning = signingValues.all { it != null }
 val hasPartialReleaseSigning = signingValues.any { it != null } && !hasCompleteReleaseSigning
 
+// Install identities. "legacy" is the existing release identity and its update path, and is the
+// default. "standalone" is a second install whose package name has no "android" in it, so it can
+// be installed next to the ROM package. Choose with -Pdistribution=<name>; the set is closed and
+// any other value fails the configuration. Only the install identity changes: the source
+// namespace, class names and resources stay the same.
+val distributionIds: Map<String, String> = mapOf(
+    "legacy" to "com.android.calculator2",
+    "standalone" to "io.github.gxbangsong.gkuicalculator",
+)
+val distributionName: String = providers.gradleProperty("distribution").getOrElse("legacy")
+require(distributionName in distributionIds) {
+    "Unknown -Pdistribution=$distributionName. Use one of: ${distributionIds.keys.joinToString()}."
+}
+val releaseApplicationId: String = distributionIds.getValue(distributionName)
+
 android {
     compileSdk = 35
     namespace = "com.android.calculator2"
 
     defaultConfig {
-        applicationId = "com.android.calculator2"
+        applicationId = releaseApplicationId
         minSdk = 30
         targetSdk = 35
         versionCode = buildVersionCode
@@ -113,6 +128,32 @@ android {
         getByName("androidTest") {
             manifest.srcFile("androidTest/AndroidManifest.xml")
             java.setSrcDirs(listOf("androidTest/java"))
+        }
+    }
+}
+
+// APK file names. "legacy" keeps the existing names, which CI and the publish workflow read. Any
+// other distribution is renamed right after packaging, so its file name differs from the legacy
+// one and building the second identity cannot replace the first APK. AGP creates the variant
+// tasks after this script is evaluated, so the lookup waits for afterEvaluate.
+if (distributionName != "legacy") afterEvaluate {
+    for (type in listOf("debug", "release")) {
+        tasks.named("package" + type.replaceFirstChar { c -> c.uppercase() }) {
+            doLast {
+                val dir = layout.buildDirectory.dir("outputs/apk/" + type).get().asFile
+                val source = listOf("ExactCalculator-" + type + ".apk",
+                    "ExactCalculator-" + type + "-unsigned.apk")
+                    .map { name -> File(dir, name) }
+                    .firstOrNull { file -> file.isFile }
+                if (source != null) {
+                    val target = File(dir,
+                        "ExactCalculator-" + distributionName + "-" + type + ".apk")
+                    target.delete()
+                    check(source.renameTo(target)) {
+                        "Could not rename " + source.name + " to " + target.name
+                    }
+                }
+            }
         }
     }
 }

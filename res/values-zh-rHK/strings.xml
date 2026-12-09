@@ -90,10 +90,11 @@
     <string name="tool_bmi" translatable="false">BMI</string>
     <string name="tool_date">日期</string>
     <string name="tool_programmer">程式設計</string>
-    <!-- 123 / fx / ⇄ 模式切换的辅助说明。 -->
+    <!-- 123 / fx / 單位 / 匯率 模式切換的輔助說明。 -->
     <string name="desc_mode_basic">標準鍵盤</string>
     <string name="desc_mode_scientific">科學鍵盤</string>
-    <string name="desc_mode_convert">換算工具</string>
+    <string name="desc_mode_unit">單位換算</string>
+    <string name="desc_mode_currency">匯率換算</string>
     <string name="desc_uppercase_numbers_off">顯示中文大寫數字</string>
     <string name="desc_uppercase_numbers_on">關閉中文大寫數字</string>
     <string name="tool_panel_title">全部工具</string>

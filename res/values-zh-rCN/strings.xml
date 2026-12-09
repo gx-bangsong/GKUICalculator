@@ -89,10 +89,11 @@
     <string name="tool_tax">个税</string>
     <string name="tool_bmi" translatable="false">BMI</string>
     <string name="tool_date">日期</string>
-    <!-- 123 / fx / ⇄ 模式切换的辅助说明。 -->
+    <!-- 123 / fx / 单位 / 汇率 模式切换的辅助说明。 -->
     <string name="desc_mode_basic">标准键盘</string>
     <string name="desc_mode_scientific">科学键盘</string>
-    <string name="desc_mode_convert">换算工具</string>
+    <string name="desc_mode_unit">单位换算</string>
+    <string name="desc_mode_currency">汇率换算</string>
     <string name="desc_uppercase_numbers_off">显示中文大写数字</string>
     <string name="desc_uppercase_numbers_on">关闭中文大写数字</string>
     <string name="tool_panel_title">全部工具</string>

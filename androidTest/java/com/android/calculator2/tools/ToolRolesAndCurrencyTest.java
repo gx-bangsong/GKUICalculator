@@ -64,7 +64,7 @@ public class ToolRolesAndCurrencyTest {
     }
     private void text(int id, String expected) { onView(withId(id)).check(matches(withText(expected))); }
     private void currency() {
-        key(R.id.mode_segment_convert); key(R.id.mode_segment_convert);
+        key(R.id.mode_segment_currency);
         key(R.id.clr); digits("175");
         onView(withId(R.id.currency_result_text)).perform(new ViewAction() {
             public Matcher<View> getConstraints() { return isDisplayed(); }
@@ -170,7 +170,7 @@ public class ToolRolesAndCurrencyTest {
         readOnly(R.id.result);
         tool(R.string.tool_programmer);
         onView(withId(R.id.shared_display_rows)).check(matches(withEffectiveVisibility(Visibility.GONE)));
-        key(R.id.mode_segment_convert);key(R.id.mode_segment_convert);
+        key(R.id.mode_segment_currency);
         onView(withId(R.id.shared_display_rows)).check(matches(withEffectiveVisibility(Visibility.GONE)));
         key(R.id.mode_segment_basic);key(R.id.clr);digits("12");
         onView(withId(R.id.formula)).check((v,e)->{

@@ -119,7 +119,10 @@ public class UnitConverterMode implements ToolMode {
 
     @Override
     public boolean wantsExpandedDisplay() {
-        return mSecondaryEnabled;
+        // The category pills plus the two conversion rows need the whole display, with or without
+        // the optional second output. The scientific pad is hidden while this tool is active and
+        // restored when the user returns to the calculator.
+        return true;
     }
 
     @Override
@@ -138,7 +141,6 @@ public class UnitConverterMode implements ToolMode {
         if (mHost != null) {
             mHost.getContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                     .edit().putBoolean(PREF_SECONDARY, enabled).apply();
-            mHost.setExpandedDisplay(enabled);
         }
         updateSecondaryVisibility();
         redisplay();
@@ -176,9 +178,6 @@ public class UnitConverterMode implements ToolMode {
             mCategoryIndex=state.getInt("category");mFromIndex=state.getInt("from");
             mToIndex=state.getInt("to");mToSecondaryIndex=state.getInt("secondary");
             mSecondaryEnabled=state.getBoolean("secondaryEnabled");
-        }
-        if (mSecondaryEnabled) {
-            host.setExpandedDisplay(true);
         }
 
         mountControls(context);

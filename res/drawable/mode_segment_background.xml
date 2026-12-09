@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    One segment of the 123 / fx / ⇄ control. Unchecked segments are transparent so the group's
+    One segment of the 123 / fx / units / currency control. Unchecked segments are transparent so the group's
     track shows through; the selected segment is an opaque stadium in the warm olive used by
     Google Calculator v10. TextViews are not checkable, so the state is driven by
     setSelected() rather than state_checked.

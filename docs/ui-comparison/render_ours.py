@@ -8,8 +8,8 @@ the actual layout contract. Rendering notes:
 * The pads are one fixed-height block (@id/pad_stack, 0.47 H) whose rows are weighted 3:5,
   exactly as activity_calculator.xml lays them out, so the 123/fx/sway strip and the display do
   not move when the scientific pad opens -- Google keeps a constant 409 dp key block.
-* Key labels follow HapticButton.onSizeChanged(): 0.21 x key width, clamped by 0.42 x key height
-  and by key_label_max_textsize (26sp); scientific keys carry their own 0.165 scale.
+* Key labels follow HapticButton.onSizeChanged(): 0.24 x key width, clamped by 0.42 x key height
+  and by key_label_max_textsize (26sp); scientific keys carry their own 0.20 scale.
 * Scientific keys use PadButtonStyle.Scientific: radius 10dp, 2dp gutters.
 
 This is a reconstruction from layout source, not a device screenshot.
@@ -226,8 +226,36 @@ def people_icon(d, cx, cy, ink):
     d.chord([px(cx - 6.2), px(cy - 0.2), px(cx + 1.4), px(cy + 7.4)], 180, 360, fill=ink)
 
 
+def swap_vert_icon(d, cx, cy, ink):
+    """Stand-in for res/drawable/ic_unit_swap.xml (Material 'swap_vert')."""
+    # Two side-by-side vertical arrows: the left points up, the right points down.
+    for dx, up in ((-2.2, True), (2.2, False)):
+        x = px(cx + dx)
+        y0, y1 = px(cy + (4.2 if up else -4.2)), px(cy + (-4.2 if up else 4.2))
+        d.line([x, y0, x, y1], fill=ink, width=max(1, int(PX)))
+        head = 2.6
+        tip = px(cy + (-5.2 if up else 5.2))
+        d.polygon([(x, tip),
+                   (px(cx + dx - head / 2), px(cy + (-2.4 if up else 2.4))),
+                   (px(cx + dx + head / 2), px(cy + (-2.4 if up else 2.4)))], fill=ink)
+
+
+def currency_icon(d, cx, cy, ink):
+    """Stand-in for res/drawable/ic_mode_currency.xml (Material 'currency_exchange')."""
+    # Two horizontal arrows in opposite directions, one above the other.
+    for dy, right in ((-2.4, True), (2.4, False)):
+        y = px(cy + dy)
+        x0, x1 = px(cx + (-5.0 if right else 5.0)), px(cx + (5.0 if right else -5.0))
+        d.line([x0, y, x1, y], fill=ink, width=max(1, int(PX)))
+        head = 2.6
+        tip = px(cx + (6.0 if right else -6.0))
+        d.polygon([(tip, y),
+                   (px(cx + (3.2 if right else -3.2)), px(cy + dy - head / 2)),
+                   (px(cx + (3.2 if right else -3.2)), px(cy + dy + head / 2))], fill=ink)
+
+
 def mode_strip(d, y, scientific=False, active=None):
-    """res/layout/tool_bar.xml: ONE pill holding 123 / fx / (swap) then the tool icons."""
+    """res/layout/tool_bar.xml: ONE pill holding 123 / fx / units / currency then tool icons."""
     band = R_TOOLBAR * H_DP
     strip_top = y + (band - SEG_H) / 2
     radius = SEG_H / 2
@@ -236,26 +264,33 @@ def mode_strip(d, y, scientific=False, active=None):
     # Google's circle.
     sel_radius = 22
     gap = 4
-    labels = [string('mode_segment_basic'), string('mode_segment_scientific'),
-              string('mode_segment_convert')]
-    # The pill fills the strip (tool_bar_horizontal_padding on each side) and its nine
-    # segments are weighted equally, so every mode is inside it and both ends are on screen.
+    # The four core segments are icon-only now: 123 and fx are Material Symbols glyphs, the
+    # units segment is the vertical swap, and currency is the currency-exchange glyph.
+    icons = [('basic', '123'), ('scientific', 'fx'), ('unit', None), ('currency', None)]
+    # The pill fills the strip (tool_bar_horizontal_padding on each side) and its segments
+    # are weighted equally, so every mode is inside it and both ends are on screen.
     x = gap
     pill_w = W_DP - 2 * gap
-    slot = pill_w / (len(labels) + len(TOOL_ICONS))
+    slot = pill_w / (len(icons) + len(TOOL_ICONS))
 
     # A single track background behind everything: that is what makes it one pill.
     rrect(d, (x, strip_top, x + pill_w, strip_top + SEG_H), radius, CHIP_BG)
 
     cx = x
-    for i, label in enumerate(labels):
+    for i, (name, label) in enumerate(icons):
         selected = ((i == 0 and not scientific and active is None)
                     or (i == 1 and scientific)
-                    or (i == 2 and active in ('unit', 'currency')))
+                    or (name == active))
         if selected:
             rrect(d, (cx, strip_top, cx + slot, strip_top + SEG_H), sel_radius, CHIP_SEL_BG)
-        txt(d, (cx + slot / 2, strip_top + SEG_H / 2), label, 15,
-            CHIP_SEL_INK if selected else CHIP_INK, anchor='mm')
+        ink = CHIP_SEL_INK if selected else CHIP_INK
+        mid = (cx + slot / 2, strip_top + SEG_H / 2)
+        if label is not None:
+            txt(d, mid, label, 15, ink, anchor='mm')
+        elif name == 'unit':
+            swap_vert_icon(d, mid[0], mid[1], ink)
+        else:
+            currency_icon(d, mid[0], mid[1], ink)
         cx += slot
 
     # Tool icons continue inside the same pill, starting where the text segments end.

@@ -301,7 +301,7 @@ public class CalculatorFormulaCursorTest {
     }
     @Test public void formulaEditingSurvivesUnitRoundTrip() {
         input();
-        key(R.id.mode_segment_convert); key(R.id.mode_segment_basic);
+        key(R.id.mode_segment_unit); key(R.id.mode_segment_basic);
         formula("12+3"); tap(1); key(R.id.digit_9); formula("192+3"); result("195");
     }
     @Test public void mappingKeepsFunctionTokensAtomic() {

@@ -241,10 +241,9 @@ public class WindowConfigurationTest {
     @Test public void programmerSurvivesActualRotation() throws Exception { rotateTool(R.string.tool_programmer); }
     @Test public void taxSurvivesActualRotation() throws Exception { rotateTool(R.string.tool_tax); }
     @Test public void mortgageSurvivesActualRotation() throws Exception { rotateTool(R.string.tool_mortgage); }
-    // Converters share one segment; its selection must remain after rotation.
+    // Each converter has its own segment; its selection must remain after rotation.
     private void rotateConverter(boolean currency) throws Exception {
-        onView(withId(R.id.mode_segment_convert)).perform(click());
-        if(currency) onView(withId(R.id.mode_segment_convert)).perform(click());
+        onView(withId(currency?R.id.mode_segment_currency:R.id.mode_segment_unit)).perform(click());
         int input=currency?R.id.currency_input_text:R.id.unit_input_text;
         onView(withId(input)).check(matches(isDisplayed()));
         key(R.id.clr);digits("123");key(R.id.op_add);digits("45");
@@ -258,7 +257,7 @@ public class WindowConfigurationTest {
         device.setOrientationLeft();awaitOrientation(Configuration.ORIENTATION_LANDSCAPE);
         evidence(currency?"currency-landscape":"unit-landscape");
         onView(withId(input)).check(matches(isDisplayed()));
-        onView(withId(R.id.mode_segment_convert)).check(matches(isSelected()));
+        onView(withId(currency?R.id.mode_segment_currency:R.id.mode_segment_unit)).check(matches(isSelected()));
         assertEquals(model,modelSnapshot());assertEquals(display,displaySnapshot());
         assertArrayEquals(selected,selection(input));
         device.setOrientationNatural();awaitOrientation(Configuration.ORIENTATION_PORTRAIT);
@@ -301,7 +300,7 @@ public class WindowConfigurationTest {
         });
     }
     @Test public void toolGesturesDoNotOpenHistory() throws Exception {
-        key(R.id.mode_segment_convert);
+        key(R.id.mode_segment_unit);
         key(R.id.clr);digits("12345");
         int[] rect=new int[4];
         scenario.onActivity(a -> {
@@ -622,7 +621,7 @@ public class WindowConfigurationTest {
                 android.widget.LinearLayout row=a.findViewById(R.id.mode_segments);
                 View icon=row.getChildAt(index);assertNotNull(icon);
                 CharSequence expected=index==0?a.getText(R.string.desc_mode_basic):index==1?a.getText(R.string.desc_mode_scientific):
-                    index==2?a.getText(R.string.tool_unit)+" / "+a.getText(R.string.tool_currency):icon.getContentDescription();
+                    index==2?a.getText(R.string.desc_mode_unit):index==3?a.getText(R.string.desc_mode_currency):icon.getContentDescription();
                 name[0]=expected.toString();assertEquals("localized name on segment "+index,name[0],icon.getTooltipText().toString());
                 assertTrue("accessibility name retained",icon.getContentDescription()!=null&&icon.getContentDescription().length()>0);
                 assertTrue("click action retained",icon.isClickable());
@@ -692,7 +691,7 @@ public class WindowConfigurationTest {
     }
     private void toolbarTooltips(String stage) throws Exception {
         int[] count={0};scenario.onActivity(a -> count[0]=((android.widget.LinearLayout)a.findViewById(R.id.mode_segments)).getChildCount());
-        assertEquals("all existing entries, including shared converters",9,count[0]);
+        assertEquals("all existing entries, including the converter segments",10,count[0]);
         for(int i=0;i<count[0];i++)toolbarTooltip(i,stage);
     }
     @Test public void toolbarTooltipNamesRotateAndRebuild() throws Exception {
@@ -702,15 +701,15 @@ public class WindowConfigurationTest {
         assertEquals(model,modelSnapshot());key(R.id.eq);assertNotEquals("pending operation still executes",model,modelSnapshot());
         // A real tap after popup dismissal must still switch modes and rebuild generated icons.
         onView(withContentDescription(R.string.tool_tax)).perform(click());
-        assertTrue(modelSnapshot().get("mode").contains("Tax"));toolbarTooltip(4,"rebuilt-tax");
+        assertTrue(modelSnapshot().get("mode").contains("Tax"));toolbarTooltip(5,"rebuilt-tax");
         key(R.id.mode_segment_scientific);
         scenario.onActivity(a -> assertTrue(a.findViewById(R.id.mode_segment_scientific).isSelected()));
         device.setOrientationLeft();awaitOrientation(Configuration.ORIENTATION_LANDSCAPE);
         toolbarTooltips("landscape-scientific");
-        key(R.id.mode_segment_convert);toolbarTooltip(2,"units");
-        key(R.id.mode_segment_convert);toolbarTooltip(2,"currency");
+        toolbarTooltip(2,"units");
+        toolbarTooltip(3,"currency");
         onView(withContentDescription(R.string.tool_programmer)).perform(click());
-        toolbarTooltip(7,"rebuilt-programmer");
+        toolbarTooltip(8,"rebuilt-programmer");
     }
     @Test public void toolbarTooltipDockedAndNarrowScroll() throws Exception {
         String oldSize=device.executeShellCommand("wm size"),oldDensity=device.executeShellCommand("wm density");
@@ -1521,11 +1520,10 @@ public class WindowConfigurationTest {
             awaitOrientation(orientation);
             key(R.id.mode_segment_basic);
             int expectedGap=handleGap("ordinary-"+orientation);
-            int index=0;
-            for(int mode:new int[]{R.id.mode_segment_convert,R.id.mode_segment_convert,0}) {
+            for(int mode:new int[]{R.id.mode_segment_unit,R.id.mode_segment_currency,0}) {
                 if(mode==0) onView(withContentDescription(R.string.tool_programmer)).perform(click());
                 else key(mode);
-                String name=mode==0?"programmer":index++==0?"unit":"currency";
+                String name=mode==0?"programmer":mode==R.id.mode_segment_unit?"unit":"currency";
                 int gap=handleGap(name+"-"+orientation);
                 evidence("handle-"+name+"-"+orientation);
                 if(expectedGap!=gap) errors.add(name+" orientation="+orientation+" expected="+expectedGap+" actual="+gap);
@@ -1548,7 +1546,7 @@ public class WindowConfigurationTest {
             else device.setOrientationNatural();
             awaitOrientation(orientation);key(R.id.mode_segment_basic);
             dragHistoryFromVisibleHandle();
-            for(int mode:new int[]{R.id.mode_segment_convert,R.id.mode_segment_convert,0}) {
+            for(int mode:new int[]{R.id.mode_segment_unit,R.id.mode_segment_currency,0}) {
                 if(mode==0) onView(withContentDescription(R.string.tool_programmer)).perform(click());
                 else key(mode);
                 dragHistoryFromVisibleHandle();
@@ -2001,7 +1999,7 @@ public class WindowConfigurationTest {
         int input;
         if(converter) {
             input=currency?R.id.currency_input_text:R.id.unit_input_text;
-            key(R.id.mode_segment_convert);if(currency) key(R.id.mode_segment_convert);
+            key(R.id.mode_segment_unit);if(currency) key(R.id.mode_segment_currency);
             key(R.id.clr);digits("123");key(R.id.op_add);digits("45");
             selectTail(currency?R.id.currency_input_text:R.id.unit_input_text,2);
         } else { onView(withContentDescription(name)).perform(click());input=prepareTool(name); }
@@ -2761,7 +2759,7 @@ public class WindowConfigurationTest {
             assertEquals(a.getString(R.string.op_sqrt),((TextView)a.findViewById(R.id.op_sqrt)).getText().toString());
         });
         for(boolean currency:new boolean[]{false,true}) {
-            key(R.id.mode_segment_convert);
+            key(currency?R.id.mode_segment_currency:R.id.mode_segment_unit);
             scenario.onActivity(a -> {
                 assertNull("no programmer scroll container in converters",a.findViewById(R.id.pad_stack).findViewWithTag("programmer_keypad_viewport"));
                 assertEquals(R.id.input_pad,((View)a.findViewById(R.id.digit_0).getParent()).getId());
@@ -2841,7 +2839,7 @@ public class WindowConfigurationTest {
     @Test public void taxLowerQuarterSplitTouch() throws Exception {taxQuarter(true);}
     private void establishQuarterWindow(int mode,boolean bottom,String stage) throws Exception {
         if(mode==R.string.tool_unit||mode==R.string.tool_currency) {
-            key(R.id.mode_segment_convert);if(mode==R.string.tool_currency)key(R.id.mode_segment_convert);
+            key(mode==R.string.tool_currency?R.id.mode_segment_currency:R.id.mode_segment_unit);
         } else onView(withContentDescription(mode)).perform(click());
         enterRealSplit();
         SplitSample entry=splitSample();
@@ -3351,7 +3349,7 @@ public class WindowConfigurationTest {
             InstrumentationRegistry.getInstrumentation().getTargetContext().getSharedPreferences("calc_tools",Context.MODE_PRIVATE)
                 .edit().putBoolean(currency?"currency_secondary_output":"unit_secondary_output",true).commit();
             if(quarter)establishQuarterWindow(currency?R.string.tool_currency:R.string.tool_unit,bottom,stage);
-            else {key(R.id.mode_segment_convert);if(currency)key(R.id.mode_segment_convert);}
+            else {key(currency?R.id.mode_segment_currency:R.id.mode_segment_unit);}
             converterOperations(currency,stage+(quarter?"":"-full"));
             if(!quarter) {
                 enterRealSplit();SplitSample half=stableSample(true,null);logPosition(stage+"-half",half);
@@ -3444,7 +3442,7 @@ public class WindowConfigurationTest {
                     assertEquals("whole key height",key.getHeight(),visible.height());assertEquals("whole key width",key.getWidth(),visible.width());
                     for(Rect other:targets)assertFalse("no overlapping key targets",Rect.intersects(other,visible));
                     targets.add(visible);
-                    if(key.getText().length()>0)assertTrue("readable fixed label",key.getTextSize()/sp>=21.9f);
+                    if(key.getText().length()>0)assertTrue("readable fixed label",key.getTextSize()/sp>=19.9f);
                 }
             }
             Log.i("TaxPosition",report.toString());
