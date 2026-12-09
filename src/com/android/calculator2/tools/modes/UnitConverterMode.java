@@ -114,7 +114,9 @@ public class UnitConverterMode implements ToolMode {
 
     @Override
     public int getIconRes() {
-        return R.drawable.ic_tool_units;
+        // The units core segment is declared in tool_bar.xml and reuses the converter swap glyph
+        // (ic_unit_swap), the same drawable the result rows use; there is no second copy.
+        return R.drawable.ic_unit_swap;
     }
 
     @Override
