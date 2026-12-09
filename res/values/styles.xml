@@ -202,14 +202,17 @@
     </style>
 
     <!--
-        An icon-only segment in the same track (programmer calculator, and one per
-        life-calculation tool). An ImageView with scaleType=center, so the 24 dp glyph stays
-        centred however wide the weighted slot turns out to be.
+        An icon-only segment in the same track: the four core segments (123 / fx / units /
+        currency) declared in tool_bar.xml, plus the programmer calculator and one per
+        life-calculation tool. scaleType=center keeps the 24 dp glyph at its intrinsic size
+        however wide the weighted slot turns out to be; the ImageView default fitCenter would
+        stretch it to the slot, which made the core icons read larger than the tool icons.
     -->
     <style name="ModeSegment.Icon" parent="ModeSegment">
         <!-- Tinted from the same selector as the labels, so a selected tool's glyph turns
              cream exactly like the selected text segments. -->
         <item name="android:tint">@color/mode_segment_text_states</item>
+        <item name="android:scaleType">center</item>
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
     </style>

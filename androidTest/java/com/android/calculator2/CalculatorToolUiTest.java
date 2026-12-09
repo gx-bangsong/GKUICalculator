@@ -25,6 +25,8 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
@@ -272,6 +274,28 @@ public class CalculatorToolUiTest {
             final View row = activity.findViewById(R.id.mode_segments);
             assertEquals("segments must fill the pill exactly", pill.getWidth(), row.getWidth());
             assertEquals(10, ((android.view.ViewGroup) row).getChildCount());
+        });
+    }
+
+    /**
+     * Every icon segment in the pill must render its glyph at the vector's intrinsic 24 dp.
+     * The four core segments (123 / fx / units / currency) inherit ModeSegment.Icon, which pins
+     * scaleType=center. Before that style declared it, they fell back to the ImageView default
+     * fitCenter and were stretched to the weighted slot (~39 dp), so they read noticeably larger
+     * than the generated tool icons, which already used center.
+     */
+    @Test
+    public void iconSegmentsRenderAtIntrinsicSize() {
+        resetTestPreferences();
+        mActivityScenario.onActivity(activity -> {
+            final ViewGroup row = activity.findViewById(R.id.mode_segments);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                final View child = row.getChildAt(i);
+                if (child instanceof ImageView) {
+                    assertEquals("icon segment " + i + " must not be scaled to its slot",
+                            ImageView.ScaleType.CENTER, ((ImageView) child).getScaleType());
+                }
+            }
         });
     }
 
