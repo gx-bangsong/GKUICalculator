@@ -230,12 +230,11 @@ CAD, INR). Also:
 
 ## 8. Caveats
 
-* No JDK/Android SDK is available in this environment, so these are **renders of the `res/`
-  contract** (colours, dp values, ratios, strings), not screenshots of the running APK. Where the
-  code computes geometry at runtime the report says so (e.g. the `HapticButton` 0.4 × height text
-  size). The repository's CI job `Android UI on emulator` publishes real
-  `calculator-default.png` / `calculator-units.png`; once a run is reachable, drop them into
-  `ours/` and the sheets can be rebuilt 1:1.
+* No JDK/Android SDK is available in this environment, so the `ours/` sheets are **renders of the
+  `res/` contract** (colours, dp values, ratios, strings), not screenshots of the running APK.
+  Where the code computes geometry at runtime the report says so (e.g. the `HapticButton` 0.4 ×
+  height text size). Real frames from the repository's CI job `Android UI on emulator` live in
+  [`emulator/`](emulator/) — see [Emulator captures](#emulator-captures).
 * Google measurements assume 400 dp width (1152 px / 2.88). If the device used a different density
   the px→dp conversion scales, but all *ratios* (key gaps vs key width, pad start percentage) are
   unaffected.
@@ -288,13 +287,18 @@ CAD, INR). Also:
 ## Emulator captures
 
 `emulator/` holds unretouched frames from the `Android UI on emulator` job (Pixel 2 profile,
-API 34; the same PNGs ship in the job's `calculator-ui-screenshots` artifact):
+API 34). On API 34 the app resolves `res/values-v34/color.xml`, so these frames use the system
+Monet roles rather than the static cream palette the `ours/` renders are drawn with.
 
 | Capture | State |
 |---|---|
-| [`emulator/pixel2-api34-calculator.png`](emulator/pixel2-api34-calculator.png) | standard keypad; one mode pill holding every tool segment |
-| [`emulator/pixel2-api34-units.png`](emulator/pixel2-api34-units.png) | unit converter active; the ⇄ segment selected inside the same pill |
+| [`emulator/pixel2-api34-calculator.png`](emulator/pixel2-api34-calculator.png) | standard keypad; the four icon core segments inside one pill |
+| [`emulator/pixel2-api34-unit-upper-keypad-before.jpg`](emulator/pixel2-api34-unit-upper-keypad-before.jpg) | converter keypad in a 25 % upper split, legacy allocation (labels from the normal scales) |
+| [`emulator/pixel2-api34-unit-upper-keypad-after.jpg`](emulator/pixel2-api34-unit-upper-keypad-after.jpg) | same window with `ConverterKeypadLayout` enabled: compact fixed labels, same keys |
+| [`emulator/pixel2-api34-unit-lower-keypad-after.jpg`](emulator/pixel2-api34-unit-lower-keypad-after.jpg) | the same compact layout in a 25 % lower split |
 
-These exist so claims about the pill are checked against pixels: the track is a single stadium,
+The before/after pair comes from one APK and one window; only the keypad allocation differs, so
+the compact label floor and the key geometry can be compared directly. The frames exist so claims
+about the pill and about compact labels are checked against pixels: the track is a single stadium,
 every segment sits inside it, and nothing trails the last (relationship) segment — the old
 "more"/expand-menu button is gone from both the app and the pictures.
