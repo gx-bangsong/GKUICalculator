@@ -300,6 +300,30 @@ public class CalculatorToolUiTest {
     }
 
     /**
+     * Portrait keys are tall, so the digit label must use the generous portrait scale instead of
+     * the conservative landscape one: on a portrait-shaped key the label reaches at least 28% of
+     * the key's width. Landscape and other short windows keep the old 0.42-height clamp, which
+     * is what stops a split-screen window from printing oversized ink, so the lower bound is only
+     * asserted when the key is actually portrait-shaped (height >= 0.55 x width).
+     */
+    @Test
+    public void portraitLabelsUseThePortraitScale() {
+        resetTestPreferences();
+        mActivityScenario.onActivity(activity -> {
+            final HapticButton digit = activity.findViewById(R.id.digit_1);
+            final float width = digit.getWidth();
+            final float height = digit.getHeight();
+            final float size = digit.getTextSize();
+            assertTrue("label escaped its key: " + size + " on " + width + "x" + height,
+                    size <= height * 0.48f + 1f);
+            if (height >= 0.55f * width) {
+                assertTrue("portrait label too small: " + size + " on " + width + "x" + height,
+                        size >= 0.28f * width);
+            }
+        });
+    }
+
+    /**
      * The first kinship press after a cold start must not stall: the tables load and expand off
      * the main thread, so the press draws the chain with a preparing line and the answer follows
      * on its own. The old regression froze the press for the whole table build (seconds on a

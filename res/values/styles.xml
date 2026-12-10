@@ -60,6 +60,7 @@
         <item name="android:textColor">@color/calculator_key_text_states</item>
         <item name="keyLabelScale">@dimen/dimen_key_label_scale</item>
         <item name="keyLabelMaxTextSize">@dimen/key_label_max_textsize</item>
+        <item name="keyLabelMaxHeightRatio">@dimen/key_label_max_height_ratio</item>
         <item name="android:onClick">onButtonClick</item>
         <item name="android:fontFeatureSettings">tnum, cv03, cv04</item>
         <item name="android:layout_marginHorizontal">@dimen/button_horizontal_margin</item>
@@ -80,7 +81,9 @@
     <style name="PadButtonStyle.Image">
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">0dp</item>
-        <item name="iconSize">@dimen/button_iconsize</item>
+        <!-- Not button_iconsize: that one also drives the converters' swap glyph, which has its
+             own sizing. The backspace key grows with the portrait labels instead. -->
+        <item name="iconSize">@dimen/key_icon_size</item>
     </style>
 
     <!--

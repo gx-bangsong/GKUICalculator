@@ -31,6 +31,8 @@
     <dimen name="button_horizontal_margin">6dp</dimen>
     <dimen name="button_small_horizontal_margin">4dp</dimen>
     <dimen name="button_iconsize">42dp</dimen>
+    <!-- Tablets keep the large backspace glyph they had through button_iconsize. -->
+    <dimen name="key_icon_size">42dp</dimen>
 
     <!-- Tool-mode display: keep labeled results compact on tablets/foldables
          (calculator formula_max is 128dip, which is far too large for "年度税额"). -->
