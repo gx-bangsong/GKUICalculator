@@ -29,4 +29,12 @@
     <dimen name="button_horizontal_margin">4dp</dimen>
     <dimen name="button_small_horizontal_margin">0dp</dimen>
     <dimen name="button_iconsize">22dp</dimen>
+
+    <!-- Landscape keeps the conservative label sizing: keys here are short, so the portrait
+         scale/ratio would print oversized ink. Same values as the pre-portrait-enlargement
+         defaults, so landscape and other short windows are byte-for-byte unchanged. -->
+    <item name="dimen_key_label_scale" format="float" type="dimen">0.24</item>
+    <dimen name="key_label_max_textsize">26sp</dimen>
+    <item name="key_label_max_height_ratio" format="float" type="dimen">0.42</item>
+    <dimen name="key_icon_size">22dp</dimen>
 </resources>

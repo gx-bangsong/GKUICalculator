@@ -18,6 +18,9 @@
     <declare-styleable name="HapticButton">
         <attr name="keyLabelScale" format="float" />
         <attr name="keyLabelMaxTextSize" format="dimension" />
+        <!-- Ceiling for the height clamp; a dimension-qualified override keeps landscape and
+             other short windows at the conservative ratio. -->
+        <attr name="keyLabelMaxHeightRatio" format="float" />
     </declare-styleable>
 
 </resources>

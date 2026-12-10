@@ -23,15 +23,18 @@ import com.google.android.material.button.MaterialButton;
  * height alone made tall keys print digits that were ~1.7x larger than Google Calculator's,
  * because the height grows on taller screens while the width does not. Google's measured ink is
  * ~25 dp on a 78 dp-tall / 96 dp-wide digit key (0.26 of the width) and ~15 dp on a 48 dp-tall
- * scientific key of the same width (0.155). The normal width scale is 0.24 and the scientific
- * style carries its own 0.20 scale, so both land close to Google's ink; the height clamp and the
- * 26 sp maximum keep a label inside its key on short windows. A key that carries an icon keeps
- * its own text size.
+ * scientific key of the same width (0.155). The portrait width scale is 0.34 - deliberately
+ * larger than Google's 0.26, because the default 0.24 read as too small on the tall, near-square
+ * keys of a portrait phone - and the scientific style carries its own 0.20 scale. The height
+ * clamp and the 32 sp maximum keep a label inside its key. A key that carries an icon keeps its
+ * own text size.
+ * <p>
+ * Portrait and landscape disagree on the clamp: portrait keys are tall, so they get a generous
+ * 0.48 ratio, while res/values-land restores 0.42 so a short landscape or split-screen window
+ * keeps the old, conservative label size. That is what makes the enlargement a portrait-only
+ * change: on a short window the clamp, not the scale, decides the size.
  */
 public class HapticButton extends MaterialButton {
-
-    /** A label may never exceed this fraction of the key's height (two-line labels stay inside). */
-    private static final float KEY_LABEL_MAX_HEIGHT_RATIO = 0.42f;
 
     // Only the remaining-mode compact viewport opts in. Other accepted keypads retain
     // their existing width/height sizing behavior.
@@ -45,6 +48,7 @@ public class HapticButton extends MaterialButton {
 
     private float mTextSizeScale = -1f;
     private float mMaxTextSizePx = -1f;
+    private float mMaxHeightRatio = -1f;
 
     public HapticButton(Context context) {
         super(context);
@@ -82,9 +86,23 @@ public class HapticButton extends MaterialButton {
         try {
             mTextSizeScale = a.getFloat(R.styleable.HapticButton_keyLabelScale, -1f);
             mMaxTextSizePx = a.getDimension(R.styleable.HapticButton_keyLabelMaxTextSize, -1f);
+            mMaxHeightRatio = a.getFloat(R.styleable.HapticButton_keyLabelMaxHeightRatio, -1f);
         } finally {
             a.recycle();
         }
+    }
+
+    /**
+     * The style supplies the ratio, but the code-only constructor has no attribute set, so fall
+     * back to the resource. Landscape overrides that resource to the conservative 0.42.
+     */
+    private float resolveMaxHeightRatio() {
+        if (mMaxHeightRatio > 0f) {
+            return mMaxHeightRatio;
+        }
+        final TypedValue value = new TypedValue();
+        getResources().getValue(R.dimen.key_label_max_height_ratio, value, true);
+        return value.getFloat();
     }
 
     @Override
@@ -105,7 +123,7 @@ public class HapticButton extends MaterialButton {
             // far too large; sizing from the smaller side would make the scientific labels tiny.
             // So: width x scale, then clamped to a fraction of the height and to a hard cap.
             float sizePx = w * scale;
-            sizePx = Math.min(sizePx, h * KEY_LABEL_MAX_HEIGHT_RATIO);
+            sizePx = Math.min(sizePx, h * resolveMaxHeightRatio());
             if (mMaxTextSizePx > 0f) {
                 sizePx = Math.min(sizePx, mMaxTextSizePx);
             }

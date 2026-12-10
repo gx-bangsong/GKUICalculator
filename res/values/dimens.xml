@@ -41,14 +41,19 @@
     <dimen name="button_small_horizontal_margin">2dp</dimen>
     <dimen name="button_iconsize">24dp</dimen>
 
-    <!-- Label ink = key width x this scale, clamped to 0.42 x key height and to the max below.
-         The scale is deliberately generous so the symbols stay legible at a glance; the height
-         clamp and the hard cap are what keep a label inside its key when the window is short
-         (split-screen / landscape). Compact keypad layouts opt out of the scale entirely and use
-         the smaller fixed sizes at the bottom of this file. -->
-    <item name="dimen_key_label_scale" format="float" type="dimen">0.24</item>
-    <dimen name="key_label_max_textsize">26sp</dimen>
+    <!-- Label ink = key width x this scale, clamped to key_label_max_height_ratio x key height
+         and to the max below. Portrait keys are the tall ones, so they get the generous scale and
+         ratio below; res/values-land restores the conservative 0.24 / 0.42 / 26 sp so a short
+         landscape or split-screen window never grows oversized ink. Compact keypad layouts opt
+         out of the scale entirely and use the smaller fixed sizes at the bottom of this file. -->
+    <item name="dimen_key_label_scale" format="float" type="dimen">0.34</item>
+    <dimen name="key_label_max_textsize">32sp</dimen>
+    <item name="key_label_max_height_ratio" format="float" type="dimen">0.48</item>
     <item name="dimen_key_label_scale_scientific" format="float" type="dimen">0.20</item>
+
+    <!-- Icon key (the backspace key): scaled with the labels so an icon key never reads as the
+         small one once the portrait labels are enlarged. -->
+    <dimen name="key_icon_size">30dp</dimen>
 
     <!-- Scientific pad: flat pills with a small gutter, as in Google Calculator v10. -->
     <dimen name="scientific_key_corner_radius">10dp</dimen>
