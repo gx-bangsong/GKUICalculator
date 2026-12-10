@@ -6,14 +6,14 @@
       "base": "m",
       "affine": false,
       "units": [
-        { "id": "km", "name": "km", "factor": "1000" },
-        { "id": "m",  "name": "m",  "factor": "1" },
-        { "id": "cm", "name": "cm", "factor": "0.01" },
-        { "id": "mm", "name": "mm", "factor": "0.001" },
-        { "id": "mi", "name": "mi", "factor": "1609.344" },
-        { "id": "yd", "name": "yd", "factor": "0.9144" },
-        { "id": "ft", "name": "ft", "factor": "0.3048" },
-        { "id": "in", "name": "in", "factor": "0.0254" }
+        { "id": "km", "name": "@string/unit_length_km", "factor": "1000" },
+        { "id": "m",  "name": "@string/unit_length_m",  "factor": "1" },
+        { "id": "cm", "name": "@string/unit_length_cm", "factor": "0.01" },
+        { "id": "mm", "name": "@string/unit_length_mm", "factor": "0.001" },
+        { "id": "mi", "name": "@string/unit_length_mi", "factor": "1609.344" },
+        { "id": "yd", "name": "@string/unit_length_yd", "factor": "0.9144" },
+        { "id": "ft", "name": "@string/unit_length_ft", "factor": "0.3048" },
+        { "id": "in", "name": "@string/unit_length_in", "factor": "0.0254" }
       ]
     },
     {
@@ -22,13 +22,13 @@
       "base": "m2",
       "affine": false,
       "units": [
-        { "id": "km2", "name": "km²", "factor": "1000000" },
-        { "id": "m2",  "name": "m²",  "factor": "1" },
-        { "id": "cm2", "name": "cm²", "factor": "0.0001" },
-        { "id": "ha",  "name": "ha",  "factor": "10000" },
-        { "id": "acre", "name": "acre", "factor": "4046.8564224" },
-        { "id": "ft2", "name": "ft²", "factor": "0.09290304" },
-        { "id": "in2", "name": "in²", "factor": "0.00064516" }
+        { "id": "km2", "name": "@string/unit_area_km2", "factor": "1000000" },
+        { "id": "m2",  "name": "@string/unit_area_m2",  "factor": "1" },
+        { "id": "cm2", "name": "@string/unit_area_cm2", "factor": "0.0001" },
+        { "id": "ha",  "name": "@string/unit_area_ha",  "factor": "10000" },
+        { "id": "acre", "name": "@string/unit_area_acre", "factor": "4046.8564224" },
+        { "id": "ft2", "name": "@string/unit_area_ft2", "factor": "0.09290304" },
+        { "id": "in2", "name": "@string/unit_area_in2", "factor": "0.00064516" }
       ]
     },
     {
@@ -37,13 +37,13 @@
       "base": "l",
       "affine": false,
       "units": [
-        { "id": "l", "name": "L", "factor": "1" },
-        { "id": "ml", "name": "mL", "factor": "0.001" },
-        { "id": "m3", "name": "m³", "factor": "1000" },
-        { "id": "gal", "name": "gal", "factor": "3.785411784" },
-        { "id": "qt", "name": "qt", "factor": "0.946352946" },
-        { "id": "pt", "name": "pt", "factor": "0.473176473" },
-        { "id": "floz", "name": "fl oz", "factor": "0.0295735295625" }
+        { "id": "l", "name": "@string/unit_volume_l", "factor": "1" },
+        { "id": "ml", "name": "@string/unit_volume_ml", "factor": "0.001" },
+        { "id": "m3", "name": "@string/unit_volume_m3", "factor": "1000" },
+        { "id": "gal", "name": "@string/unit_volume_gal", "factor": "3.785411784" },
+        { "id": "qt", "name": "@string/unit_volume_qt", "factor": "0.946352946" },
+        { "id": "pt", "name": "@string/unit_volume_pt", "factor": "0.473176473" },
+        { "id": "floz", "name": "@string/unit_volume_floz", "factor": "0.0295735295625" }
       ]
     },
     {
@@ -52,12 +52,12 @@
       "base": "kg",
       "affine": false,
       "units": [
-        { "id": "t", "name": "t", "factor": "1000" },
-        { "id": "kg", "name": "kg", "factor": "1" },
-        { "id": "g", "name": "g", "factor": "0.001" },
-        { "id": "mg", "name": "mg", "factor": "0.000001" },
-        { "id": "lb", "name": "lb", "factor": "0.45359237" },
-        { "id": "oz", "name": "oz", "factor": "0.028349523125" }
+        { "id": "t", "name": "@string/unit_weight_t", "factor": "1000" },
+        { "id": "kg", "name": "@string/unit_weight_kg", "factor": "1" },
+        { "id": "g", "name": "@string/unit_weight_g", "factor": "0.001" },
+        { "id": "mg", "name": "@string/unit_weight_mg", "factor": "0.000001" },
+        { "id": "lb", "name": "@string/unit_weight_lb", "factor": "0.45359237" },
+        { "id": "oz", "name": "@string/unit_weight_oz", "factor": "0.028349523125" }
       ]
     },
     {
@@ -66,9 +66,9 @@
       "base": "C",
       "affine": true,
       "units": [
-        { "id": "C", "name": "°C" },
-        { "id": "F", "name": "°F" },
-        { "id": "K", "name": "K" }
+        { "id": "C", "name": "@string/unit_temperature_C" },
+        { "id": "F", "name": "@string/unit_temperature_F" },
+        { "id": "K", "name": "@string/unit_temperature_K" }
       ]
     },
     {
@@ -77,15 +77,15 @@
       "base": "s",
       "affine": false,
       "units": [
-        { "id": "ns", "name": "ns", "factor": "0.000000001" },
-        { "id": "us", "name": "µs", "factor": "0.000001" },
-        { "id": "ms", "name": "ms", "factor": "0.001" },
-        { "id": "s", "name": "s", "factor": "1" },
-        { "id": "min", "name": "min", "factor": "60" },
-        { "id": "h", "name": "h", "factor": "3600" },
-        { "id": "day", "name": "day", "factor": "86400" },
-        { "id": "week", "name": "wk", "factor": "604800" },
-        { "id": "year", "name": "yr", "factor": "31557600" }
+        { "id": "ns", "name": "@string/unit_time_ns", "factor": "0.000000001" },
+        { "id": "us", "name": "@string/unit_time_us", "factor": "0.000001" },
+        { "id": "ms", "name": "@string/unit_time_ms", "factor": "0.001" },
+        { "id": "s", "name": "@string/unit_time_s", "factor": "1" },
+        { "id": "min", "name": "@string/unit_time_min", "factor": "60" },
+        { "id": "h", "name": "@string/unit_time_h", "factor": "3600" },
+        { "id": "day", "name": "@string/unit_time_day", "factor": "86400" },
+        { "id": "week", "name": "@string/unit_time_week", "factor": "604800" },
+        { "id": "year", "name": "@string/unit_time_year", "factor": "31557600" }
       ]
     },
     {
@@ -94,15 +94,15 @@
       "base": "J",
       "affine": false,
       "units": [
-        { "id": "J", "name": "J", "factor": "1" },
-        { "id": "kJ", "name": "kJ", "factor": "1000" },
-        { "id": "MJ", "name": "MJ", "factor": "1000000" },
-        { "id": "cal", "name": "cal", "factor": "4.184" },
-        { "id": "kcal", "name": "kcal", "factor": "4184" },
-        { "id": "Wh", "name": "Wh", "factor": "3600" },
-        { "id": "kWh", "name": "kWh", "factor": "3600000" },
-        { "id": "BTU", "name": "BTU", "factor": "1055.05585262" },
-        { "id": "eV", "name": "eV", "factor": "0.0000000000000000001602176634" }
+        { "id": "J", "name": "@string/unit_energy_J", "factor": "1" },
+        { "id": "kJ", "name": "@string/unit_energy_kJ", "factor": "1000" },
+        { "id": "MJ", "name": "@string/unit_energy_MJ", "factor": "1000000" },
+        { "id": "cal", "name": "@string/unit_energy_cal", "factor": "4.184" },
+        { "id": "kcal", "name": "@string/unit_energy_kcal", "factor": "4184" },
+        { "id": "Wh", "name": "@string/unit_energy_Wh", "factor": "3600" },
+        { "id": "kWh", "name": "@string/unit_energy_kWh", "factor": "3600000" },
+        { "id": "BTU", "name": "@string/unit_energy_BTU", "factor": "1055.05585262" },
+        { "id": "eV", "name": "@string/unit_energy_eV", "factor": "0.0000000000000000001602176634" }
       ]
     },
     {
@@ -111,13 +111,13 @@
       "base": "W",
       "affine": false,
       "units": [
-        { "id": "mW", "name": "mW", "factor": "0.001" },
-        { "id": "W", "name": "W", "factor": "1" },
-        { "id": "kW", "name": "kW", "factor": "1000" },
-        { "id": "MW", "name": "MW", "factor": "1000000" },
-        { "id": "hp", "name": "hp", "factor": "745.69987158227022" },
-        { "id": "PS", "name": "PS", "factor": "735.49875" },
-        { "id": "BTU_h", "name": "BTU/h", "factor": "0.2930710701722222" }
+        { "id": "mW", "name": "@string/unit_power_mW", "factor": "0.001" },
+        { "id": "W", "name": "@string/unit_power_W", "factor": "1" },
+        { "id": "kW", "name": "@string/unit_power_kW", "factor": "1000" },
+        { "id": "MW", "name": "@string/unit_power_MW", "factor": "1000000" },
+        { "id": "hp", "name": "@string/unit_power_hp", "factor": "745.69987158227022" },
+        { "id": "PS", "name": "@string/unit_power_PS", "factor": "735.49875" },
+        { "id": "BTU_h", "name": "@string/unit_power_BTU_h", "factor": "0.2930710701722222" }
       ]
     },
     {
@@ -126,16 +126,16 @@
       "base": "B",
       "affine": false,
       "units": [
-        { "id": "bit", "name": "bit", "factor": "0.125" },
-        { "id": "B", "name": "B", "factor": "1" },
-        { "id": "kB", "name": "kB", "factor": "1000" },
-        { "id": "MB", "name": "MB", "factor": "1000000" },
-        { "id": "GB", "name": "GB", "factor": "1000000000" },
-        { "id": "TB", "name": "TB", "factor": "1000000000000" },
-        { "id": "KiB", "name": "KiB", "factor": "1024" },
-        { "id": "MiB", "name": "MiB", "factor": "1048576" },
-        { "id": "GiB", "name": "GiB", "factor": "1073741824" },
-        { "id": "TiB", "name": "TiB", "factor": "1099511627776" }
+        { "id": "bit", "name": "@string/unit_data_bit", "factor": "0.125" },
+        { "id": "B", "name": "@string/unit_data_B", "factor": "1" },
+        { "id": "kB", "name": "@string/unit_data_kB", "factor": "1000" },
+        { "id": "MB", "name": "@string/unit_data_MB", "factor": "1000000" },
+        { "id": "GB", "name": "@string/unit_data_GB", "factor": "1000000000" },
+        { "id": "TB", "name": "@string/unit_data_TB", "factor": "1000000000000" },
+        { "id": "KiB", "name": "@string/unit_data_KiB", "factor": "1024" },
+        { "id": "MiB", "name": "@string/unit_data_MiB", "factor": "1048576" },
+        { "id": "GiB", "name": "@string/unit_data_GiB", "factor": "1073741824" },
+        { "id": "TiB", "name": "@string/unit_data_TiB", "factor": "1099511627776" }
       ]
     },
     {
@@ -144,15 +144,15 @@
       "base": "Pa",
       "affine": false,
       "units": [
-        { "id": "Pa", "name": "Pa", "factor": "1" },
-        { "id": "hPa", "name": "hPa", "factor": "100" },
-        { "id": "kPa", "name": "kPa", "factor": "1000" },
-        { "id": "MPa", "name": "MPa", "factor": "1000000" },
-        { "id": "bar", "name": "bar", "factor": "100000" },
-        { "id": "atm", "name": "atm", "factor": "101325" },
-        { "id": "psi", "name": "psi", "factor": "6894.757293168" },
-        { "id": "torr", "name": "Torr", "factor": "133.32236842105263" },
-        { "id": "mmHg", "name": "mmHg", "factor": "133.322387415" }
+        { "id": "Pa", "name": "@string/unit_pressure_Pa", "factor": "1" },
+        { "id": "hPa", "name": "@string/unit_pressure_hPa", "factor": "100" },
+        { "id": "kPa", "name": "@string/unit_pressure_kPa", "factor": "1000" },
+        { "id": "MPa", "name": "@string/unit_pressure_MPa", "factor": "1000000" },
+        { "id": "bar", "name": "@string/unit_pressure_bar", "factor": "100000" },
+        { "id": "atm", "name": "@string/unit_pressure_atm", "factor": "101325" },
+        { "id": "psi", "name": "@string/unit_pressure_psi", "factor": "6894.757293168" },
+        { "id": "torr", "name": "@string/unit_pressure_torr", "factor": "133.32236842105263" },
+        { "id": "mmHg", "name": "@string/unit_pressure_mmHg", "factor": "133.322387415" }
       ]
     },
     {
@@ -161,12 +161,12 @@
       "base": "deg",
       "affine": false,
       "units": [
-        { "id": "deg", "name": "°", "factor": "1" },
-        { "id": "rad", "name": "rad", "factor": "57.2957795130823208768" },
-        { "id": "grad", "name": "grad", "factor": "0.9" },
-        { "id": "turn", "name": "turn", "factor": "360" },
-        { "id": "arcmin", "name": "arcmin", "factor": "0.0166666666666666666667" },
-        { "id": "arcsec", "name": "arcsec", "factor": "0.000277777777777777777778" }
+        { "id": "deg", "name": "@string/unit_angle_deg", "factor": "1" },
+        { "id": "rad", "name": "@string/unit_angle_rad", "factor": "57.2957795130823208768" },
+        { "id": "grad", "name": "@string/unit_angle_grad", "factor": "0.9" },
+        { "id": "turn", "name": "@string/unit_angle_turn", "factor": "360" },
+        { "id": "arcmin", "name": "@string/unit_angle_arcmin", "factor": "0.0166666666666666666667" },
+        { "id": "arcsec", "name": "@string/unit_angle_arcsec", "factor": "0.000277777777777777777778" }
       ]
     },
     {
@@ -175,13 +175,13 @@
       "base": "m_s",
       "affine": false,
       "units": [
-        { "id": "m_s", "name": "m/s", "factor": "1" },
-        { "id": "km_h", "name": "km/h", "factor": "0.277777777777777777778" },
-        { "id": "mph", "name": "mph", "factor": "0.44704" },
-        { "id": "knot", "name": "kn", "factor": "0.514444444444444444444" },
-        { "id": "ft_s", "name": "ft/s", "factor": "0.3048" },
-        { "id": "cm_s", "name": "cm/s", "factor": "0.01" },
-        { "id": "mach", "name": "Mach", "factor": "343" }
+        { "id": "m_s", "name": "@string/unit_speed_m_s", "factor": "1" },
+        { "id": "km_h", "name": "@string/unit_speed_km_h", "factor": "0.277777777777777777778" },
+        { "id": "mph", "name": "@string/unit_speed_mph", "factor": "0.44704" },
+        { "id": "knot", "name": "@string/unit_speed_knot", "factor": "0.514444444444444444444" },
+        { "id": "ft_s", "name": "@string/unit_speed_ft_s", "factor": "0.3048" },
+        { "id": "cm_s", "name": "@string/unit_speed_cm_s", "factor": "0.01" },
+        { "id": "mach", "name": "@string/unit_speed_mach", "factor": "343" }
       ]
     }
   ]
