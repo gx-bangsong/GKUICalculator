@@ -7,6 +7,7 @@ package com.android.calculator2;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.longClick;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -17,6 +18,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -341,6 +343,32 @@ public class CalculatorToolUiTest {
                 millis < 5000);
         // The chain is drawn at once; only the answer waits for the tables.
         onView(withId(R.id.formula)).check(matches(withText(not(""))));
+    }
+
+    /**
+     * Long-press on the backspace key clears the whole kinship chain and resets 互查, exactly like
+     * the AC key. The long-press used to fall through to the calculator's own clear, which returns
+     * early while a tool owns the display (the evaluator is empty), so the chain survived and the
+     * gesture looked dead.
+     */
+    @Test
+    public void kinshipLongPressBackspaceClearsWholeChain() {
+        resetTestPreferences();
+        onView(withContentDescription(R.string.tool_relationship)).perform(click());
+        onView(withId(R.id.digit_7)).perform(click());   // 父 — 爸爸
+        onView(withId(R.id.digit_8)).perform(click());   // 母 — 妈妈
+        onView(withId(R.id.formula)).check(matches(withText("爸爸的妈妈")));
+        // 互查 on: the chain is asked in the other direction and the swap key is selected.
+        onView(withId(R.id.dec_point)).perform(click());
+        mActivityScenario.onActivity(activity ->
+                assertTrue(activity.findViewById(R.id.dec_point).isSelected()));
+
+        onView(withId(R.id.del)).perform(longClick());
+
+        onView(withId(R.id.formula)).check(matches(withText("")));
+        onView(withId(R.id.result)).check(matches(withText(R.string.relationship_empty)));
+        mActivityScenario.onActivity(activity ->
+                assertFalse(activity.findViewById(R.id.dec_point).isSelected()));
     }
 
     /**

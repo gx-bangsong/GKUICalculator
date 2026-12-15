@@ -193,6 +193,25 @@ public class ToolManager {
         return true;
     }
 
+    /**
+     * Route a long-press on a pad key to the active tool. Only backspace has a long-press action:
+     * it clears the tool's whole input, exactly like its AC key. The calculator's own long-press
+     * clear cannot do this - while a tool owns the display its evaluator is empty, so the
+     * calculator's clear returns without doing anything.
+     *
+     * @return {@code true} if the active tool consumed the long-press.
+     */
+    public boolean handlePadLongClick(int viewId) {
+        if (!isActive() || mActive == null) {
+            return false;
+        }
+        if (viewId == R.id.del) {
+            mActive.onClear();
+            return true;
+        }
+        return false;
+    }
+
     private void refresh() {
         final String activeId = mActive == null ? null : mActive.getId();
         if (mToolBar != null) {
