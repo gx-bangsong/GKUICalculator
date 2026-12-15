@@ -1035,6 +1035,13 @@ public class Calculator extends AppCompatActivity
     @Override
     public boolean onLongClick(View view) {
         if (view.getId() == R.id.del) {
+            // A tool that owns the display handles its own long-press: it clears the tool's whole
+            // input (the kinship chain, a converter's expression, ...), matching its AC key. The
+            // calculator's clear below is a no-op there, which is why this gesture used to do
+            // nothing at all while a tool was active.
+            if (mToolManager != null && mToolManager.handlePadLongClick(R.id.del)) {
+                return true;
+            }
             onClear();
             return true;
         }
